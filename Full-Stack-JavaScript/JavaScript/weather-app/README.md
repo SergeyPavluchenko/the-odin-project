@@ -1,72 +1,60 @@
-# Weather App
+## Installation and Setup
 
-A weather application built as part of The Odin Project.
+### Prerequisites
 
-## Features
+- Node.js
+- npm
+- Visual Crossing API key
 
-- Search weather by city
-- Display temperature
-- Display feels-like temperature
-- Display humidity
-- Display weather conditions
-- Celsius / Fahrenheit toggle
-- Dynamic background depending on weather
-- Error message for invalid city
+### 1. Clone the repository
 
-## Technologies
+```bash
+git clone YOUR_REPOSITORY_URL
+cd weather-app
+```
 
-- JavaScript
-- Webpack
-- ES Modules
-- Fetch API
-- async/await
-- Visual Crossing Weather API
-
-## What I Practiced
-
-- Working with APIs
-- Handling asynchronous code
-- Using async/await
-- Rendering data to the DOM
-- Error handling
-- Separating API logic from UI logic
-
-## How to Run
-
-Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-Create a `.env` file in the project root:
+### 3. Configure environment variables
+
+Create a `.env` file in the root directory of the project and add your Visual Crossing API key:
 
 ```env
 API_KEY=your_visual_crossing_api_key
 ```
 
-Replace `your_visual_crossing_api_key` with your own Visual Crossing API key.
+Replace `your_visual_crossing_api_key` with your actual API key.
 
-Start the development server:
+**Important:** Never commit your `.env` file to the repository. Make sure `.env` is included in `.gitignore` to prevent exposing your API key.
+
+### 4. Start the application
+
+The application requires both the backend and frontend servers to run simultaneously.
+
+**Terminal 1 — Start the backend server:**
+
+```bash
+npm run server
+```
+
+The Express server runs on `http://localhost:3000` and handles weather API requests.
+
+**Terminal 2 — Start the frontend development server:**
 
 ```bash
 npm run dev
 ```
 
-Build the project:
+Webpack Dev Server starts the frontend application and proxies `/api` requests to the backend server.
 
-```bash
-npm run build
-```
+Open the application in your browser at the URL provided by Webpack Dev Server.
 
-## Future Improvements
+### Production Deployment
 
-- Loading and error states for unit switching
-- Add better error messages
-- Add a multi-day forecast
-- Improve mobile layout
-- Avoid exposing private API keys in public code
+The application uses an Express backend to handle API requests and keep the API key out of the frontend bundle.
 
-## Note
-
-This project was created for learning purposes as part of The Odin Project.
+For production deployment, both the frontend and backend must be hosted and properly configured. The API key should be stored as an environment variable on the backend hosting platform, never exposed in the frontend code.

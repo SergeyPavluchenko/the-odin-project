@@ -52,7 +52,7 @@ async function refreshWeather(unit) {
     }
     status.textContent = "Loading..."
     try {
-        const sarchData = await searchWeather(currentCity, unit)
+        const searchData = await searchWeather(currentCity, unit)
 
         currentUnit = unit
         displayWeather(searchData)
@@ -147,7 +147,7 @@ form.addEventListener("submit", async (e) => {
 
         displayWeather(searchData);
 
-        city = "";
+        input.value = "";
         status.textContent = ""
 
     } catch (error) {
