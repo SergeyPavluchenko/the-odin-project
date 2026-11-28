@@ -122,6 +122,10 @@ class LinkedList {
     }
 
     insertAt(idx, value) {
+        if (!Number.isInteger(idx) || idx < 0) {
+            return
+        }
+
         const newNode = new Node(value)
         const current = this.at(idx - 1)
 
@@ -137,7 +141,7 @@ class LinkedList {
     }
 
     removeAt(idx) {
-        if (idx < 0 || this.head === null) {
+        if (!Number.isInteger(idx) || idx < 0 || this.head === null) {
             return
         }
 
